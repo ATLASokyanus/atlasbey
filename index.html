@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:black;
+  overflow:hidden;
+  font-family:'Orbitron',sans-serif;
+  color:white;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* MATRIX CANVAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* ATLAS GLITCH + PULSE */
+.glitch{
+  margin-top:10vh;
+  font-size:95px;
+  position:relative;
+  letter-spacing:10px;
+  color:white;
+  animation: pulse 2s infinite alternate;
+}
+
+.glitch::before,
+.glitch::after{
+  content:"ATLAS";
+  position:absolute;
+  left:0;
+  top:0;
+}
+
+.glitch::before{
+  color:red;
+  animation: glitch1 0.6s infinite, pulse 2s infinite alternate;
+}
+
+.glitch::after{
+  color:cyan;
+  animation: glitch2 0.6s infinite, pulse 2s infinite alternate;
+}
+
+@keyframes glitch1{
+  0%{transform: translate(2px,-2px) rotate(0deg);}
+  25%{transform: translate(-2px,2px) rotate(1deg);}
+  50%{transform: translate(2px,2px) rotate(-1deg);}
+  75%{transform: translate(-2px,-2px) rotate(1deg);}
+  100%{transform: translate(2px,-2px) rotate(0deg);}
+}
+
+@keyframes glitch2{
+  0%{transform: translate(-2px,2px) rotate(0deg);}
+  25%{transform: translate(2px,-2px) rotate(-1deg);}
+  50%{transform: translate(-2px,-2px) rotate(1deg);}
+  75%{transform: translate(2px,2px) rotate(-1deg);}
+  100%{transform: translate(-2px,2px) rotate(0deg);}
+}
+
+@keyframes pulse{
+  0% { text-shadow: 0 0 5px red, 0 0 10px cyan, 0 0 20px red; transform: scale(1); }
+  50% { text-shadow: 0 0 10px red, 0 0 20px cyan, 0 0 30px red; transform: scale(1.05); }
+  100% { text-shadow: 0 0 5px red, 0 0 10px cyan, 0 0 20px red; transform: scale(1); }
+}
+
+/* QUOTE */
+.quote{
+  text-align:center;
+  font-size:14px;
+  opacity:.9;
+  margin-top:-20px;
+  margin-bottom:40px;
+  max-width:600px;
+  color: #ff4d4d;
+  text-shadow: 0 0 5px #ff1a1a,0 0 10px #ff3333,0 0 20px #ff4d4d;
+  animation: glowQuote 2s infinite alternate;
+}
+
+.quote span{
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  opacity:.8;
+  color:#ff9999;
+}
+
+@keyframes glowQuote {
+  0% { text-shadow: 0 0 5px #ff1a1a, 0 0 10px #ff3333, 0 0 20px #ff4d4d; }
+  50% { text-shadow: 0 0 10px #ff1a1a, 0 0 15px #ff3333, 0 0 30px #ff4d4d; }
+  100% { text-shadow: 0 0 5px #ff1a1a, 0 0 10px #ff3333, 0 0 20px #ff4d4d; }
+}
+
+/* SOCIALS */
+.socials{
+  display:flex;
+  gap:25px;
+  margin-bottom:40px;
+  justify-content:center;
+}
+
+.socials a{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:1px solid white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.socials a:hover{
+  background:red;
+  box-shadow:0 0 15px red;
+}
+
+.socials a img{
+  width:60%;
+  height:60%;
+  object-fit:contain;
+  filter:invert(100%);
+}
+
+/* SPOTIFY PLAYER */
+.player-container{
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 40px auto;
+}
+
+.player-container iframe{
+  width:100%;
+  height:80px;
+  border-radius:12px;
+}
+
+/* VISITOR COUNTER */
+#visitor-counter{
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: red;
+  font-family: 'Orbitron', sans-serif;
+  font-size:16px;
+}
+
+#visitor-counter img{
+  width:20px;
+  height:20px;
+  filter: invert(21%) sepia(100%) saturate(7491%) hue-rotate(0deg) brightness(91%) contrast(102%);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<h1 class="glitch">ATLAS</h1>
+
+<div class="quote">
+  “Birine kendisi hakkında konuşursanız, saatlerce dinler.”
+  <span>— ATLAS</span>
+</div>
+
+<div class="socials">
+  <a href="https://discord.gg/yR6d4REu" target="_blank">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg" alt="Discord">
+  </a>
+  <a href="https://github.com/ATLASokyanus" target="_blank">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub">
+  </a>
+  <a href="https://www.youtube.com/@FinalRoar111" target="_blank">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube">
+  </a>
+  <a href="https://www.instagram.com/atlasokyanuss0/" target="_blank">
+    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+  </a>
+</div>
+
+<!-- SPOTIFY PLAYER + VISITOR COUNTER -->
+<div class="player-container">
+  <div id="visitor-counter">
+    <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="Göz ikonu">
+    <span id="visitor-number">0</span>
+  </div>
+  <iframe id="spotify-player"
+    src="https://open.spotify.com/embed/track/561jH07mF1jHuk7KlaeF0s?utm_source=generator&autoplay=1"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen
+    style="border-radius:12px;">
+  </iframe>
+</div>
+
+<script>
+// MATRIX
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letters="01ATLAS";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+
+const drops=[];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#0f0";
+  ctx.font=fontSize+"px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const text=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+    if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)
+      drops[i]=0;
+
+    drops[i]++;
+  }
+}
+setInterval(draw,33);
+
+// VISITOR COUNTER
+const visitorNumber = document.getElementById("visitor-number");
+let currentCount = localStorage.getItem("visitorCount") || 0;
+currentCount = parseInt(currentCount) + 1;
+localStorage.setItem("visitorCount", currentCount);
+visitorNumber.innerText = currentCount;
+
+// AUTOPLAY Spotify (tarayıcı izin verirse)
+const spotify = document.getElementById("spotify-player");
+window.addEventListener('load', () => {
+    spotify.src = spotify.src + "&autoplay=1";
+});
+</script>
+
+</body>
+</html>
